@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JNC Consultant – SAP Indonesia | Kursus SAP Online Otodidak</title>
+  <meta name="description" content="Kuasai sistem ERP SAP (PP, QM, MM, PM) secara otodidak dari nol hingga mahir bersama JNC Consultant (kursussaponline.com)." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            midnight: {
+              950: '#071426',
+              900: '#0B1D36',
+              800: '#0F2544',
+              700: '#17355E',
+            },
+            sapblue: {
+              400: '#38BDF8',
+              500: '#0EA5E9',
+              600: '#0284C7',
+              900: '#1E3A8A',
+            },
+            amberwarm: {
+              50: '#FFFBEB',
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+              orange: '#EA580C',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Mesh gradient & luminous glow untuk section gelap */
+    .hero-mesh {
+      background-color: #071426;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(14, 165, 233, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.18) 0%, transparent 40%),
+        radial-gradient(circle at 75% 85%, rgba(30, 58, 138, 0.45) 0%, transparent 50%),
+        linear-gradient(135deg, #071426 0%, #0F2544 100%);
+    }
+
+    .dark-band-mesh {
+      background-color: #071426;
+      background-image:
+        radial-gradient(circle at 85% 20%, rgba(14, 165, 233, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 10% 80%, rgba(245, 158, 11, 0.14) 0%, transparent 45%),
+        linear-gradient(180deg, #071426 0%, #0F2544 100%);
+    }
+
+    .cta-amber {
+      background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%);
+      box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.42);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .cta-amber:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -5px rgba(234, 88, 12, 0.55);
+      filter: brightness(1.05);
+    }
+
+    .course-card, .stage-card, .feature-card {
+      transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .course-card:hover {
+      transform: translateY(-5px);
+    }
+
+    @keyframes sceneFadeIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .anim-scene-enter {
+      animation: sceneFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-900 font-sans antialiased selection:bg-amber-200 selection:text-midnight-950 pb-20 md:pb-0">
+
+  <!-- ==================== 1. STICKY GLASSMORPHIC NAVBAR ==================== -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-lg border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Custom Inline SVG Logo JNC Consultant -->
+        <a href="#beranda" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-12 h-12 flex-shrink-0 flex items-center justify-center rounded-xl bg-slate-50 border border-slate-200 p-1 shadow-sm group-hover:border-sapblue-500 transition-colors">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full" aria-label="Logo JNC Consultant">
+              <!-- Outer Teal Arc -->
+              <path d="M44 10C24 8 10 23 12 43C13 51 17 57 23 62" stroke="#0D9488" stroke-width="3.2" stroke-linecap="round"/>
+              <!-- Pine Tree -->
+              <path d="M56 12L48 25H53L46 36H66L59 25H64L56 12Z" fill="#0D9488"/>
+              <rect x="54" y="36" width="4" height="14" fill="#1E3A8A"/>
+              <!-- House Roof & Body -->
+              <path d="M18 39L34 25L50 39" stroke="#1E3A8A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="24" y="37" width="20" height="15" rx="2" fill="#EA580C"/>
+              <rect x="31" y="42" width="6" height="10" rx="1" fill="#FBBF24"/>
+              <!-- Colorful Curved Ribbons (Teal, Amber, Coral) -->
+              <path d="M22 60C32 54 44 55 56 46" stroke="#0D9488" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M26 64C36 58 46 58 57 50" stroke="#F59E0B" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M30 68C39 62 48 61 58 54" stroke="#EA580C" stroke-width="2.6" stroke-linecap="round"/>
+              <!-- SAP Blue Trapezoid Badge -->
+              <path d="M46 47H76L67 63H46V47Z" fill="url(#sapNavGrad)"/>
+              <text x="48.5" y="58.5" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="9.5" letter-spacing="0.4">SAP</text>
+              <defs>
+                <linearGradient id="sapNavGrad" x1="46" y1="47" x2="76" y2="63" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#0EA5E9"/>
+                  <stop offset="1" stop-color="#1E3A8A"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-display text-lg font-extrabold text-midnight-950 tracking-tight">JNC Consultant</span>
+            <span class="block text-[11px] font-bold text-sapblue-600 tracking-widest uppercase">SAP Indonesia</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden xl:flex items-center gap-6 text-sm font-semibold text-slate-600">
+          <a href="#video" class="hover:text-sapblue-600 transition-colors">Video</a>
+          <a href="#alur" class="hover:text-sapblue-600 transition-colors">Alur Belajar</a>
+          <a href="#katalog" class="hover:text-sapblue-600 transition-colors">Katalog Kursus</a>
+          <a href="#fasilitas" class="hover:text-sapblue-600 transition-colors">Fasilitas</a>
+          <a href="#instruktur" class="hover:text-sapblue-600 transition-colors">Instruktur</a>
+          <a href="#faq" class="hover:text-sapblue-600 transition-colors">FAQ</a>
+          <a href="#kontak" class="hover:text-sapblue-600 transition-colors">Kontak</a>
+        </nav>
+
+        <!-- Desktop CTA & Mobile Hamburger -->
+        <div class="flex items-center gap-3">
+          <a href="https://wa.me/6287789241535?text=Halo%20JNC%20Consultant%2C%20saya%20ingin%20konsultasi%20kursus%20SAP%20online."
+             target="_blank" rel="noopener noreferrer"
+             class="hidden sm:inline-flex items-center gap-2 cta-amber text-white text-sm font-bold px-5 py-2.5 rounded-xl">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.016c0 1.766.461 3.489 1.337 5.012L2 22l5.105-1.338a9.956 9.956 0 004.926 1.298h.004c5.522 0 10.015-4.492 10.015-10.016C22.05 6.492 17.554 2 12.031 2z"/></svg>
+            Konsultasi WA
+          </a>
+
+          <button id="mobileMenuBtn" type="button" aria-label="Buka menu navigasi"
+                  class="xl:hidden p-2.5 rounded-xl text-midnight-950 bg-slate-100 hover:bg-slate-200 focus:outline-none focus:ring-2 focus:ring-sapblue-500">
+            <svg id="hamburgerIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="closeIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileMenu" class="hidden xl:hidden bg-white border-t border-slate-200 shadow-xl">
+      <div class="px-4 pt-3 pb-5 space-y-1">
+        <a href="#video" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 hover:text-sapblue-600">Video Pengenalan</a>
+        <a href="#alur" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 hover:text-sapblue-600">Alur Belajar</a>
+        <a href="#katalog" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 hover:text-sapblue-600">Katalog Kursus</a>
+        <a href="#fasilitas" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 hover:text-sapblue-600">Fasilitas</a>
+        <a href="#instruktur" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 hover:text-sapblue-600">Instruktur</a>
+        <a href="#faq" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 hover:text-sapblue-600">FAQ</a>
+        <a href="#kontak" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 hover:text-sapblue-600">Kontak</a>
+        <div class="pt-3">
+          <a href="https://wa.me/6287789241535?text=Halo%20JNC%20Consultant%2C%20saya%20ingin%20konsultasi%20kursus%20SAP%20online."
+             target="_blank" rel="noopener noreferrer"
+             class="mobile-link flex items-center justify-center gap-2 w-full cta-amber text-white text-sm font-bold px-4 py-3 rounded-xl">
+            Konsultasi via WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION (MIDNIGHT NAVY MESH) ==================== -->
+  <section id="beranda" class="hero-mesh relative overflow-hidden text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-22 lg:py-26 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Left Column -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/15 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-amberwarm-400">
+            <span class="w-2 h-2 rounded-full bg-amberwarm-400 animate-pulse"></span>
+            Platform Belajar SAP Otodidak #1 • JNC Consultant
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.12]">
+            Kuasai Sistem ERP SAP Secara
+            <span class="bg-gradient-to-r from-amberwarm-400 via-amber-200 to-sapblue-400 bg-clip-text text-transparent">
+              Otodidak dari Nol hingga Mahir
+            </span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            Belajar mandiri dan terstruktur untuk modul <strong class="text-white">SAP PP, QM, MM, dan PM</strong> melalui panduan <strong class="text-white">Video Tutorial HD</strong>, <strong class="text-white">PowerPoint (PPT)</strong>, <strong class="text-white">File PDF</strong>, serta dukungan akses <strong class="text-sapblue-400">SAP IDES Server Desktop</strong> untuk praktik langsung.
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#katalog"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 cta-amber text-white font-bold px-7 py-4 rounded-xl text-sm sm:text-base">
+              Lihat Katalog Kursus
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+            </a>
+            <a href="#video"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white font-bold px-7 py-4 rounded-xl text-sm sm:text-base transition-all">
+              <span class="w-6 h-6 rounded-full bg-sapblue-500/30 border border-sapblue-400/50 flex items-center justify-center">
+                <svg class="w-3.5 h-3.5 text-sapblue-400 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+              Tonton Video Pengenalan
+            </a>
+          </div>
+
+          <!-- Trust Metrics Strip -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg mx-auto lg:mx-0 text-left">
+            <div>
+              <span class="block font-display text-xl sm:text-2xl font-extrabold text-amberwarm-400">4 Modul</span>
+              <span class="text-xs text-slate-400">PP • QM • MM • PM</span>
+            </div>
+            <div>
+              <span class="block font-display text-xl sm:text-2xl font-extrabold text-sapblue-400">4 Tahap</span>
+              <span class="text-xs text-slate-400">Bisnis s/d Konfigurasi</span>
+            </div>
+            <div>
+              <span class="block font-display text-xl sm:text-2xl font-extrabold text-white">100%</span>
+              <span class="text-xs text-slate-400">Otodidak & Praktis</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive 4-Module Glassmorphic Showcase -->
+        <div class="lg:col-span-5 relative">
+          <div class="bg-white/10 backdrop-blur-xl border border-white/15 rounded-3xl p-6 sm:p-7 shadow-2xl relative">
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-sapblue-400">Kurikulum Industri</span>
+                <h2 class="font-display text-lg font-extrabold text-white">4 Modul Utama SAP</h2>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-amberwarm-500/20 border border-amberwarm-400/40 text-amberwarm-400 text-xs font-bold">
+                Siap Praktik
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3.5">
+              <!-- SAP PP -->
+              <a href="#katalog" onclick="filterCourses('Kelas Reguler')" class="group bg-midnight-950/70 hover:bg-midnight-950 border border-sapblue-500/40 hover:border-sapblue-400 rounded-2xl p-4 transition-all">
+                <div class="w-10 h-10 rounded-xl bg-sapblue-600/25 border border-sapblue-500/50 text-sapblue-400 flex items-center justify-center font-display font-extrabold text-sm mb-3 group-hover:scale-110 transition-transform">
+                  PP
+                </div>
+                <h3 class="font-display font-bold text-white text-sm">SAP PP</h3>
+                <p class="text-[11px] text-slate-400 mt-0.5">Production Planning</p>
+              </a>
+
+              <!-- SAP QM -->
+              <a href="#katalog" onclick="filterCourses('Kelas Reguler')" class="group bg-midnight-950/70 hover:bg-midnight-950 border border-teal-500/40 hover:border-teal-400 rounded-2xl p-4 transition-all">
+                <div class="w-10 h-10 rounded-xl bg-teal-600/25 border border-teal-500/50 text-teal-400 flex items-center justify-center font-display font-extrabold text-sm mb-3 group-hover:scale-110 transition-transform">
+                  QM
+                </div>
+                <h3 class="font-display font-bold text-white text-sm">SAP QM</h3>
+                <p class="text-[11px] text-slate-400 mt-0.5">Quality Management</p>
+              </a>
+
+              <!-- SAP MM -->
+              <a href="#katalog" onclick="filterCourses('Kelas Reguler')" class="group bg-midnight-950/70 hover:bg-midnight-950 border border-amber-500/40 hover:border-amber-400 rounded-2xl p-4 transition-all">
+                <div class="w-10 h-10 rounded-xl bg-amber-600/25 border border-amber-500/50 text-amber-400 flex items-center justify-center font-display font-extrabold text-sm mb-3 group-hover:scale-110 transition-transform">
+                  MM
+                </div>
+                <h3 class="font-display font-bold text-white text-sm">SAP MM</h3>
+                <p class="text-[11px] text-slate-400 mt-0.5">Material Management</p>
+              </a>
+
+              <!-- SAP PM -->
+              <a href="#katalog" onclick="filterCourses('Kelas Reguler')" class="group bg-midnight-950/70 hover:bg-midnight-950 border border-indigo-500/40 hover:border-indigo-400 rounded-2xl p-4 transition-all">
+                <div class="w-10 h-10 rounded-xl bg-indigo-600/25 border border-indigo-500/50 text-indigo-400 flex items-center justify-center font-display font-extrabold text-sm mb-3 group-hover:scale-110 transition-transform">
+                  PM
+                </div>
+                <h3 class="font-display font-bold text-white text-sm">SAP PM</h3>
+                <p class="text-[11px] text-slate-400 mt-0.5">Plant Maintenance</p>
+              </a>
+            </div>
+
+            <!-- Floating SAP IDES Badge -->
+            <div class="mt-5 animate-float bg-gradient-to-r from-sapblue-600/30 to-indigo-600/30 border border-sapblue-400/40 rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-sapblue-500 text-white flex items-center justify-center flex-shrink-0 shadow-md">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/></svg>
+                </div>
+                <div>
+                  <span class="block text-xs font-extrabold text-white">Akses SAP IDES Server</span>
+                  <span class="block text-[11px] text-sapblue-400">Simulasi transaksi & konfigurasi langsung</span>
+                </div>
+              </div>
+              <a href="#katalog" onclick="filterCourses('SAP IDES & eBook')" class="text-xs font-bold text-amberwarm-400 hover:underline whitespace-nowrap">Cek Detail →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. INTERACTIVE VIDEO SHOWCASE (#video) ==================== -->
+  <section id="video" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-amberwarm-600 bg-amberwarm-50 border border-amber-200 px-3.5 py-1.5 rounded-full mb-3">
+          Video Pengenalan
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-midnight-950">
+          Lihat Gambaran Kursus SAP Online Kami
+        </h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base">
+          Putar video pembuka langsung atau coba mode <strong>Preview Animasi Promo (21 Detik)</strong> untuk melihat ringkasan modul dan metode belajar JNC Consultant.
+        </p>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-3xl p-4 sm:p-7 shadow-lg shadow-slate-200/60">
+
+        <!-- Toggle Tabs & Local File Picker -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div class="inline-flex bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm">
+            <button type="button" id="tabBtnVideo" onclick="switchVideoTab('video')"
+                    class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-midnight-950 text-white shadow-sm transition-all">
+              Pemutar Video (.mp4)
+            </button>
+            <button type="button" id="tabBtnAnim" onclick="switchVideoTab('anim')"
+                    class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-midnight-950 transition-all">
+              Preview Animasi Promo (21 Detik)
+            </button>
+          </div>
+
+          <label for="localVideoInput"
+                 class="cursor-pointer inline-flex items-center gap-2 bg-amberwarm-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold px-4 py-2.5 rounded-xl transition-colors">
+            <svg class="w-4 h-4 text-amberwarm-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            Pilih File Video (.mp4) dari Komputer
+          </label>
+          <input type="file" id="localVideoInput" accept="video/mp4,video/*" class="hidden" onchange="loadLocalVideo(event)" />
+        </div>
+
+        <!-- TAB 1: HTML5 VIDEO PLAYER -->
+        <div id="videoTabPanel" class="space-y-4">
+          <div class="relative bg-midnight-950 rounded-2xl overflow-hidden border border-slate-300 shadow-inner">
+            <video id="courseVideo" controls playsinline preload="metadata"
+                   class="w-full aspect-video rounded-2xl bg-midnight-950">
+              <source src="video_1.mp4" type="video/mp4" />
+              <source src="Video Pembuka - Kursus SAP PP PM QM MM.mp4" type="video/mp4" />
+              Browser Anda tidak mendukung pemutar video HTML5.
+            </video>
+          </div>
+
+          <div id="localVideoStatus" class="hidden text-xs font-semibold text-sapblue-900 bg-sky-50 border border-sky-200 px-4 py-2.5 rounded-xl"></div>
+
+          <div class="bg-white border border-slate-200 rounded-xl p-3.5 text-xs text-slate-600 leading-relaxed flex items-start gap-2.5">
+            <span class="text-amberwarm-500 font-bold text-sm">💡</span>
+            <p>
+              Saat diunggah ke hosting, letakkan file <code class="bg-slate-100 text-midnight-950 px-1.5 py-0.5 rounded font-semibold">video_1.mp4</code> di folder yang sama dengan <code class="bg-slate-100 text-midnight-950 px-1.5 py-0.5 rounded font-semibold">index.html</code>. Untuk uji coba instan di komputer, klik <strong>"Pilih File Video (.mp4) dari Komputer"</strong> atau klik tab <strong>"Preview Animasi Promo (21 Detik)"</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- TAB 2: 21-SECOND ANIMATED PROMO PLAYER -->
+        <div id="animTabPanel" class="hidden space-y-4">
+          <div class="hero-mesh relative w-full aspect-video rounded-2xl overflow-hidden text-white shadow-xl border border-sapblue-500/30 flex flex-col justify-between p-5 sm:p-10">
+            <!-- Top 4-Segment Progress Bar -->
+            <div class="relative z-10 grid grid-cols-4 gap-2">
+              <div class="h-1.5 rounded-full bg-white/15 overflow-hidden"><div id="prog0" class="h-full bg-gradient-to-r from-amberwarm-400 to-sapblue-400 w-0 transition-all duration-300"></div></div>
+              <div class="h-1.5 rounded-full bg-white/15 overflow-hidden"><div id="prog1" class="h-full bg-gradient-to-r from-amberwarm-400 to-sapblue-400 w-0 transition-all duration-300"></div></div>
+              <div class="h-1.5 rounded-full bg-white/15 overflow-hidden"><div id="prog2" class="h-full bg-gradient-to-r from-amberwarm-400 to-sapblue-400 w-0 transition-all duration-300"></div></div>
+              <div class="h-1.5 rounded-full bg-white/15 overflow-hidden"><div id="prog3" class="h-full bg-gradient-to-r from-amberwarm-400 to-sapblue-400 w-0 transition-all duration-300"></div></div>
+            </div>
+
+            <!-- Dynamic Scene Stage -->
+            <div id="animStage" class="relative z-10 flex-1 flex flex-col items-center justify-center text-center py-3">
+              <!-- Rendered via JS -->
+            </div>
+
+            <!-- Synchronized Caption & Controls -->
+            <div class="relative z-10 space-y-3">
+              <div id="animCaption" class="bg-midnight-950/75 backdrop-blur-md border border-white/15 rounded-xl px-4 py-2 text-xs sm:text-sm text-amber-100 text-center font-medium">
+                "Kuasai sistem ERP SAP secara otodidak dari nol bersama JNC Consultant – SAP Indonesia."
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/15 text-xs">
+                <div class="flex items-center gap-2">
+                  <button type="button" id="animPlayBtn" onclick="toggleAnimPlay()"
+                          class="inline-flex items-center gap-1.5 cta-amber text-white font-bold px-4 py-1.5 rounded-lg">
+                    ▶ Putar
+                  </button>
+                  <button type="button" onclick="restartAnim()"
+                          class="bg-white/10 hover:bg-white/20 text-white font-semibold px-3 py-1.5 rounded-lg transition-colors">
+                    ↺ Ulang
+                  </button>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span id="animSceneLabel" class="text-sapblue-400 font-bold">Adegan 1 / 4</span>
+                  <div class="flex gap-1.5">
+                    <button type="button" onclick="jumpAnimScene(0)" class="w-6 h-6 rounded-md bg-white/15 hover:bg-amberwarm-500 font-bold transition-colors">1</button>
+                    <button type="button" onclick="jumpAnimScene(1)" class="w-6 h-6 rounded-md bg-white/15 hover:bg-amberwarm-500 font-bold transition-colors">2</button>
+                    <button type="button" onclick="jumpAnimScene(2)" class="w-6 h-6 rounded-md bg-white/15 hover:bg-amberwarm-500 font-bold transition-colors">3</button>
+                    <button type="button" onclick="jumpAnimScene(3)" class="w-6 h-6 rounded-md bg-white/15 hover:bg-amberwarm-500 font-bold transition-colors">4</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. INTERACTIVE 4-STAGE LEARNING FLOW (#alur) ==================== -->
+  <section id="alur" class="dark-band-mesh py-16 sm:py-24 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-amberwarm-400 bg-amberwarm-500/15 border border-amberwarm-400/30 px-3.5 py-1.5 rounded-full mb-3">
+          Silabus Terstruktur
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white">
+          Alur Belajar 4 Tahap Runtut
+        </h2>
+        <p class="text-slate-300 mt-3 text-sm sm:text-base">
+          Klik setiap tahap di bawah ini untuk melihat detail fokus materi, contoh T-Code SAP, dan hasil kompetensi yang Anda kuasai.
+        </p>
+      </div>
+
+      <!-- 4 Clickable Stage Cards -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <button type="button" onclick="selectStage(0)" data-stage="0"
+                class="stage-card text-left p-6 rounded-2xl border-2 border-amberwarm-400 bg-white/15 backdrop-blur-md shadow-lg shadow-amber-500/15 focus:outline-none">
+          <div class="flex items-center justify-between mb-3">
+            <span class="stage-tag text-xs font-extrabold uppercase tracking-wider text-amberwarm-400">Tahap 01</span>
+            <span class="stage-num w-8 h-8 rounded-lg bg-amberwarm-500 text-midnight-950 flex items-center justify-center font-display font-extrabold text-sm">1</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-white mb-1.5">Proses Bisnis</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Alur kerja nyata industri manufaktur, logistik, kualitas, dan perawatan mesin.
+          </p>
+        </button>
+
+        <button type="button" onclick="selectStage(1)" data-stage="1"
+                class="stage-card text-left p-6 rounded-2xl border-2 border-white/15 bg-white/5 hover:bg-white/10 backdrop-blur-md focus:outline-none">
+          <div class="flex items-center justify-between mb-3">
+            <span class="stage-tag text-xs font-extrabold uppercase tracking-wider text-slate-400">Tahap 02</span>
+            <span class="stage-num w-8 h-8 rounded-lg bg-white/10 text-white flex items-center justify-center font-display font-extrabold text-sm">2</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-white mb-1.5">Master Data</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Pengelolaan Material Master, BOM, Work Center, Routing, Inspection Plan & Equipment.
+          </p>
+        </button>
+
+        <button type="button" onclick="selectStage(2)" data-stage="2"
+                class="stage-card text-left p-6 rounded-2xl border-2 border-white/15 bg-white/5 hover:bg-white/10 backdrop-blur-md focus:outline-none">
+          <div class="flex items-center justify-between mb-3">
+            <span class="stage-tag text-xs font-extrabold uppercase tracking-wider text-slate-400">Tahap 03</span>
+            <span class="stage-num w-8 h-8 rounded-lg bg-white/10 text-white flex items-center justify-center font-display font-extrabold text-sm">3</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-white mb-1.5">Transaksi</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Simulasi T-Code operasional harian di sistem SAP sesuai praktik dunia kerja.
+          </p>
+        </button>
+
+        <button type="button" onclick="selectStage(3)" data-stage="3"
+                class="stage-card text-left p-6 rounded-2xl border-2 border-white/15 bg-white/5 hover:bg-white/10 backdrop-blur-md focus:outline-none">
+          <div class="flex items-center justify-between mb-3">
+            <span class="stage-tag text-xs font-extrabold uppercase tracking-wider text-slate-400">Tahap 04</span>
+            <span class="stage-num w-8 h-8 rounded-lg bg-white/10 text-white flex items-center justify-center font-display font-extrabold text-sm">4</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-white mb-1.5">Konfigurasi</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Pengaturan dasar parameter sistem SAP (SPRO) sesuai kebutuhan proses bisnis.
+          </p>
+        </button>
+      </div>
+
+      <!-- Detailed Glassmorphic Explanation Panel -->
+      <div class="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 sm:p-8 shadow-2xl grid lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8 space-y-3">
+          <span id="stageDetailBadge" class="inline-block text-xs font-bold uppercase tracking-wider text-sapblue-400 bg-sapblue-500/20 border border-sapblue-400/30 px-3 py-1 rounded-full">
+            Fokus Tahap 01: Proses Bisnis
+          </span>
+          <h3 id="stageDetailTitle" class="font-display text-xl sm:text-2xl font-extrabold text-white">
+            Memahami Alur Operasional Perusahaan Secara Menyeluruh
+          </h3>
+          <p id="stageDetailDesc" class="text-sm sm:text-base text-slate-200 leading-relaxed">
+            Sebelum menyentuh layar SAP, Anda akan memahami bagaimana departemen produksi (PP), manajemen mutu (QM), pengadaan & gudang (MM), serta perawatan mesin (PM) saling terintegrasi di dunia industri.
+          </p>
+          <div class="pt-1 flex flex-wrap gap-2" id="stageDetailTags">
+            <span class="text-xs font-semibold bg-midnight-950/70 border border-white/15 text-amberwarm-400 px-3 py-1.5 rounded-lg">Discrete Manufacturing (PP)</span>
+            <span class="text-xs font-semibold bg-midnight-950/70 border border-white/15 text-sapblue-400 px-3 py-1.5 rounded-lg">Procure-to-Pay (MM)</span>
+            <span class="text-xs font-semibold bg-midnight-950/70 border border-white/15 text-teal-300 px-3 py-1.5 rounded-lg">Inspection Lot Flow (QM)</span>
+            <span class="text-xs font-semibold bg-midnight-950/70 border border-white/15 text-indigo-300 px-3 py-1.5 rounded-lg">Preventive Maintenance (PM)</span>
+          </div>
+        </div>
+        <div class="lg:col-span-4 bg-midnight-950/60 border border-white/10 rounded-2xl p-5 space-y-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-amberwarm-400">Hasil Pembelajaran</span>
+          <p id="stageDetailOutcome" class="text-sm text-slate-200 leading-relaxed">
+            Mampu memetakan alur kerja bisnis perusahaan ke dalam skenario modul SAP secara logis sebelum masuk ke tahap teknis.
+          </p>
+          <a href="#katalog" class="inline-flex items-center gap-2 text-xs font-bold text-sapblue-400 hover:text-white transition-colors pt-1">
+            Pilih Modul di Katalog →
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 5. INTERACTIVE COURSE & SERVICE CATALOG (#katalog) ==================== -->
+  <section id="katalog" class="py-16 sm:py-24 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Header + Price Toggle (Default OFF) -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="max-w-2xl">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-sapblue-600 bg-sky-100 border border-sky-200 px-3.5 py-1.5 rounded-full mb-3">
+            Katalog Resmi kursussaponline.com
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-midnight-950">
+            Pilih Modul Kursus, SAP IDES & eBook
+          </h2>
+          <p class="text-slate-600 mt-2.5 text-sm sm:text-base">
+            Tersedia 9 program belajar terstruktur. Aktifkan sakelar di samping apabila Anda ingin menampilkan daftar harga resmi.
+          </p>
+        </div>
+
+        <!-- Price Toggle Switch (DEFAULT OFF) -->
+        <div class="flex items-center gap-3.5 bg-white px-4 py-3 rounded-2xl border border-slate-200 shadow-sm self-start lg:self-auto">
+          <span class="text-sm font-bold text-midnight-950">Tampilkan Harga</span>
+          <button id="priceToggleBtn" type="button" role="switch" aria-checked="false" onclick="togglePrices()"
+                  class="relative inline-flex h-6 w-11 items-center rounded-full bg-slate-300 transition-colors focus:outline-none focus:ring-2 focus:ring-amberwarm-500 focus:ring-offset-2">
+            <span id="priceToggleKnob" class="inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform translate-x-1"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap gap-2.5 mb-8">
+        <button type="button" onclick="filterCourses('Semua')" data-filter="Semua"
+                class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-midnight-950 text-white shadow-md transition-all">
+          Semua (9)
+        </button>
+        <button type="button" onclick="filterCourses('Kelas Reguler')" data-filter="Kelas Reguler"
+                class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-sapblue-500 transition-all">
+          Kelas Reguler
+        </button>
+        <button type="button" onclick="filterCourses('Kelas Private')" data-filter="Kelas Private"
+                class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-sapblue-500 transition-all">
+          Kelas Private
+        </button>
+        <button type="button" onclick="filterCourses('SAP IDES & eBook')" data-filter="SAP IDES & eBook"
+                class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-sapblue-500 transition-all">
+          SAP IDES & eBook
+        </button>
+      </div>
+
+      <!-- 9 Course Cards Grid -->
+      <div id="coursesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered by JavaScript -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 6. LEARNING FACILITIES & INSTRUCTOR (#fasilitas & #instruktur) ==================== -->
+  <section id="fasilitas" class="py-16 sm:py-24 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Facilities Header -->
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-sapblue-600 bg-sky-50 border border-sky-200 px-3.5 py-1.5 rounded-full mb-3">
+          Keunggulan Belajar
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-midnight-950">
+          Fasilitas Lengkap untuk Belajar Mandiri
+        </h2>
+      </div>
+
+      <!-- 4 Vibrant Feature Cards -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-20">
+        <div class="feature-card bg-slate-50 hover:bg-white p-6 rounded-2xl border border-slate-200 hover:border-sapblue-400 hover:shadow-lg transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-sapblue-600 text-white flex items-center justify-center mb-4 shadow-md shadow-sky-500/25">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-midnight-950 text-base mb-1.5">Video Tutorial HD</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Penjelasan langkah demi langkah berbahasa Indonesia yang jernih dan mudah diikuti.</p>
+        </div>
+
+        <div class="feature-card bg-slate-50 hover:bg-white p-6 rounded-2xl border border-slate-200 hover:border-amber-400 hover:shadow-lg transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-amberwarm-500 text-white flex items-center justify-center mb-4 shadow-md shadow-amber-500/25">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-midnight-950 text-base mb-1.5">Modul PowerPoint & PDF</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Materi tertulis ringkas sebagai panduan kerja dan bahan tinjauan ulang kapan saja.</p>
+        </div>
+
+        <div class="feature-card bg-slate-50 hover:bg-white p-6 rounded-2xl border border-slate-200 hover:border-teal-400 hover:shadow-lg transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-teal-600 text-white flex items-center justify-center mb-4 shadow-md shadow-teal-500/25">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-midnight-950 text-base mb-1.5">Akses SAP IDES Server</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Dukungan server latihan SAP IDES Desktop untuk praktik transaksi & konfigurasi nyata.</p>
+        </div>
+
+        <div class="feature-card bg-slate-50 hover:bg-white p-6 rounded-2xl border border-slate-200 hover:border-indigo-400 hover:shadow-lg transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center mb-4 shadow-md shadow-indigo-500/25">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-midnight-950 text-base mb-1.5">Belajar Fleksibel Otodidak</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Atur tempo belajar sendiri tanpa terikat jam kaku, cocok bagi karyawan & mahasiswa.</p>
+        </div>
+      </div>
+
+      <!-- Executive Instructor Profile Card (#instruktur) -->
+      <div id="instruktur" class="scroll-mt-24 bg-gradient-to-br from-amberwarm-50 via-white to-sky-50 rounded-3xl border border-amber-200/80 p-6 sm:p-10 shadow-lg shadow-amber-100/50">
+        <div class="grid md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-4 flex flex-col items-center text-center">
+            <div class="w-28 h-28 rounded-3xl bg-gradient-to-br from-midnight-950 to-sapblue-900 text-amberwarm-400 flex items-center justify-center font-display text-3xl font-extrabold shadow-xl border-4 border-white mb-4">
+              AY
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-midnight-950 text-amberwarm-400 text-xs font-bold shadow-sm">
+              SAP Consultant – JNC Consultant Indonesia
+            </span>
+          </div>
+
+          <div class="md:col-span-8 space-y-4 text-center md:text-left">
+            <span class="text-xs font-bold uppercase tracking-widest text-amberwarm-600">Instruktur & Praktisi</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-midnight-950">Ahmad Yusuf Arif</h2>
+            <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+              Praktisi dan <strong class="text-midnight-950">SAP Consultant</strong> berpengalaman yang mendampingi perusahaan dalam implementasi dan optimasi sistem ERP SAP pada modul <strong class="text-sapblue-600">PP</strong>, <strong class="text-teal-600">QM</strong>, <strong class="text-amberwarm-600">MM</strong>, dan <strong class="text-indigo-600">PM</strong>. Seluruh materi disusun berbasis studi kasus nyata di dunia industri agar langsung aplikatif untuk pekerjaan Anda.
+            </p>
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5 pt-1">
+              <a href="https://wa.me/6287789241535" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 bg-white border border-slate-200 hover:border-amberwarm-500 px-3.5 py-2 rounded-xl text-xs font-bold text-midnight-950 shadow-sm transition-colors">
+                📱 WA: 0877 8924 1535
+              </a>
+              <a href="mailto:ahmadyusufarif@gmail.com"
+                 class="inline-flex items-center gap-2 bg-white border border-slate-200 hover:border-sapblue-500 px-3.5 py-2 rounded-xl text-xs font-bold text-midnight-950 shadow-sm transition-colors">
+                📧 ahmadyusufarif@gmail.com
+              </a>
+              <a href="https://kursussaponline.com/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 bg-white border border-slate-200 hover:border-sapblue-500 px-3.5 py-2 rounded-xl text-xs font-bold text-sapblue-600 shadow-sm transition-colors">
+                🌐 kursussaponline.com
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 7. INTERACTIVE FAQ ACCORDION (#faq) ==================== -->
+  <section id="faq" class="py-16 sm:py-24 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-amberwarm-600 bg-amberwarm-50 border border-amber-200 px-3.5 py-1.5 rounded-full mb-3">
+          Pertanyaan Umum
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-midnight-950">
+          Frequently Asked Questions (FAQ)
+        </h2>
+      </div>
+
+      <div class="space-y-3.5" id="faqList">
+        <!-- FAQ 1 -->
+        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+          <button type="button" onclick="toggleFaq(0)"
+                  class="w-full flex items-center justify-between px-6 py-4 text-left font-bold text-midnight-950 text-sm sm:text-base focus:outline-none">
+            <span>Apakah kursus ini cocok untuk pemula yang belum pernah mengenal SAP?</span>
+            <svg class="faq-icon w-5 h-5 text-amberwarm-500 transition-transform duration-200 flex-shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+            Ya, sangat cocok. Seluruh materi disusun secara runtut dari dasar—dimulai dari pemahaman Proses Bisnis, pengelolaan Master Data, praktik Transaksi harian, hingga dasar Konfigurasi sehingga mudah diikuti oleh pemula maupun praktisi industri.
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+          <button type="button" onclick="toggleFaq(1)"
+                  class="w-full flex items-center justify-between px-6 py-4 text-left font-bold text-midnight-950 text-sm sm:text-base focus:outline-none">
+            <span>Bagaimana sistem belajar otodidak di kursussaponline.com?</span>
+            <svg class="faq-icon w-5 h-5 text-amberwarm-500 transition-transform duration-200 flex-shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+            Anda akan mendapatkan akses materi terstruktur berupa Video Tutorial HD, slide PowerPoint (PPT), dan file PDF yang dapat dipelajari kapan saja sesuai waktu luang Anda, tanpa terikat jadwal kelas yang kaku.
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+          <button type="button" onclick="toggleFaq(2)"
+                  class="w-full flex items-center justify-between px-6 py-4 text-left font-bold text-midnight-950 text-sm sm:text-base focus:outline-none">
+            <span>Apa fungsi SAP IDES Server Desktop dan apakah wajib diambil?</span>
+            <svg class="faq-icon w-5 h-5 text-amberwarm-500 transition-transform duration-200 flex-shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+            <strong>SAP IDES Server Desktop</strong> adalah server latihan SAP asli agar Anda bisa langsung mempraktikkan setiap T-Code transaksi dan konfigurasi di komputer Anda. Layanan ini bersifat opsional namun sangat direkomendasikan agar pemahaman Anda maksimal.
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+          <button type="button" onclick="toggleFaq(3)"
+                  class="w-full flex items-center justify-between px-6 py-4 text-left font-bold text-midnight-950 text-sm sm:text-base focus:outline-none">
+            <span>Apa perbedaan antara Kelas Reguler dan Kelas Private?</span>
+            <svg class="faq-icon w-5 h-5 text-amberwarm-500 transition-transform duration-200 flex-shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+            <strong>Kelas Reguler</strong> berfokus pada pembelajaran mandiri melalui video, PPT, dan PDF. Sementara <strong>Kelas Private</strong> (tersedia untuk SAP QM dan SAP PM) menawarkan sesi pendampingan yang lebih intensif dan terarah bersama instruktur.
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+          <button type="button" onclick="toggleFaq(4)"
+                  class="w-full flex items-center justify-between px-6 py-4 text-left font-bold text-midnight-950 text-sm sm:text-base focus:outline-none">
+            <span>Bagaimana cara mendaftar dan berkonsultasi sebelum memilih modul?</span>
+            <svg class="faq-icon w-5 h-5 text-amberwarm-500 transition-transform duration-200 flex-shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+            Anda dapat langsung mendaftar melalui tombol <strong>"Detail di Website"</strong> pada katalog di atas (menuju <a href="https://kursussaponline.com/" target="_blank" class="text-sapblue-600 font-semibold underline">kursussaponline.com</a>), atau isi formulir konsultasi di bawah ini untuk langsung terhubung ke WhatsApp resmi kami di <strong>0877 8924 1535</strong>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. OFFICIAL CONTACT & WHATSAPP FORM (#kontak) ==================== -->
+  <section id="kontak" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-sapblue-600 bg-sky-50 border border-sky-200 px-3.5 py-1.5 rounded-full mb-3">
+          Hubungi Kami
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-midnight-950">
+          Kontak Resmi & Formulir Konsultasi
+        </h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base">
+          Ingin menanyakan silabus, rekomendasi modul, atau jadwal Kelas Private? Hubungi kami melalui kontak resmi berikut.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left Column: 3 Attractive Contact Cards -->
+        <div class="lg:col-span-5 space-y-4">
+          <a href="https://kursussaponline.com/" target="_blank" rel="noopener noreferrer"
+             class="flex items-center gap-4 p-5 rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-sapblue-500 hover:shadow-lg transition-all group">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sapblue-500 to-sapblue-900 text-white flex items-center justify-center flex-shrink-0 shadow-md">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
+            </div>
+            <div>
+              <span class="block text-xs font-bold uppercase tracking-wider text-slate-500">Website Resmi</span>
+              <span class="block font-display text-base font-bold text-midnight-950 group-hover:text-sapblue-600 transition-colors">https://kursussaponline.com/</span>
+            </div>
+          </a>
+
+          <a href="https://wa.me/6287789241535" target="_blank" rel="noopener noreferrer"
+             class="flex items-center gap-4 p-5 rounded-2xl bg-amberwarm-50/70 hover:bg-white border border-amber-200 hover:border-amberwarm-500 hover:shadow-lg transition-all group">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amberwarm-500 to-amberwarm-orange text-white flex items-center justify-center flex-shrink-0 shadow-md">
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.016c0 1.766.461 3.489 1.337 5.012L2 22l5.105-1.338a9.956 9.956 0 004.926 1.298h.004c5.522 0 10.015-4.492 10.015-10.016C22.05 6.492 17.554 2 12.031 2z"/></svg>
+            </div>
+            <div>
+              <span class="block text-xs font-bold uppercase tracking-wider text-amberwarm-600">WhatsApp Resmi</span>
+              <span class="block font-display text-base font-bold text-midnight-950 group-hover:text-amberwarm-600 transition-colors">0877 8924 1535</span>
+            </div>
+          </a>
+
+          <a href="mailto:ahmadyusufarif@gmail.com"
+             class="flex items-center gap-4 p-5 rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-indigo-500 hover:shadow-lg transition-all group">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-midnight-950 text-white flex items-center justify-center flex-shrink-0 shadow-md">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <div>
+              <span class="block text-xs font-bold uppercase tracking-wider text-slate-500">Email Resmi</span>
+              <span class="block font-display text-base font-bold text-midnight-950 group-hover:text-indigo-600 transition-colors break-all">ahmadyusufarif@gmail.com</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Right Column: Interactive Consultation Form -->
+        <div class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+          <h3 class="font-display text-xl font-extrabold text-midnight-950 mb-1">Formulir Konsultasi WhatsApp</h3>
+          <p class="text-sm text-slate-500 mb-6">Isi formulir singkat di bawah ini untuk langsung mengirim pesan terformat ke WhatsApp JNC Consultant.</p>
+
+          <form id="waConsultForm" class="space-y-4" novalidate>
+            <div>
+              <label for="consultName" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Nama Lengkap</label>
+              <input type="text" id="consultName" placeholder="Masukkan nama Anda" required
+                     class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-midnight-950 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-sapblue-500" />
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="consultModule" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Pilihan Modul</label>
+                <select id="consultModule"
+                        class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-midnight-950 text-sm focus:outline-none focus:ring-2 focus:ring-sapblue-500">
+                  <option value="SAP PP (Production Planning)">SAP PP (Production Planning)</option>
+                  <option value="SAP QM (Quality Management)">SAP QM (Quality Management)</option>
+                  <option value="SAP MM (Material Management)">SAP MM (Material Management)</option>
+                  <option value="SAP PM (Plant Maintenance)">SAP PM (Plant Maintenance)</option>
+                  <option value="SAP IDES Server Desktop">SAP IDES Server Desktop</option>
+                  <option value="eBook SAP (PP / PM)">eBook SAP (PP / PM)</option>
+                </select>
+              </div>
+              <div>
+                <label for="consultClass" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Jenis Kelas</label>
+                <select id="consultClass"
+                        class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-midnight-950 text-sm focus:outline-none focus:ring-2 focus:ring-sapblue-500">
+                  <option value="Kelas Reguler">Kelas Reguler</option>
+                  <option value="Kelas Private">Kelas Private</option>
+                  <option value="SAP IDES & eBook">SAP IDES & eBook</option>
+                  <option value="Konsultasi Umum">Konsultasi Umum</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="consultMessage" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Pesan</label>
+              <textarea id="consultMessage" rows="3" placeholder="Tuliskan pertanyaan atau kebutuhan belajar Anda..."
+                        class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-midnight-950 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-sapblue-500"></textarea>
+            </div>
+
+            <div id="formFeedback" class="hidden text-xs font-semibold px-4 py-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700"></div>
+
+            <button type="submit"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 cta-amber text-white font-bold text-sm px-7 py-3.5 rounded-xl">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.016c0 1.766.461 3.489 1.337 5.012L2 22l5.105-1.338a9.956 9.956 0 004.926 1.298h.004c5.522 0 10.015-4.492 10.015-10.016C22.05 6.492 17.554 2 12.031 2z"/></svg>
+              Kirim Konsultasi via WhatsApp
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. FOOTER (DEEP MIDNIGHT NAVY) ==================== -->
+  <footer class="bg-midnight-950 text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
+
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center">
+              <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                <path d="M44 10C24 8 10 23 12 43C13 51 17 57 23 62" stroke="#0D9488" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M56 12L48 25H53L46 36H66L59 25H64L56 12Z" fill="#0D9488"/>
+                <path d="M18 39L34 25L50 39" stroke="#1E3A8A" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="24" y="37" width="20" height="15" rx="2" fill="#EA580C"/>
+                <path d="M46 47H76L67 63H46V47Z" fill="#0284C7"/>
+                <text x="48.5" y="58.5" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="9.5">SAP</text>
+              </svg>
+            </div>
+            <div>
+              <span class="block font-display text-base font-extrabold text-white">JNC Consultant</span>
+              <span class="block text-[11px] font-bold text-sapblue-400 uppercase tracking-wider">SAP Indonesia</span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
+            Platform kursus SAP online otodidak untuk modul SAP PP, QM, MM, dan PM. Dipandu Video Tutorial HD, PowerPoint, File PDF, dan akses SAP IDES Server Desktop.
+          </p>
+        </div>
+
+        <div class="md:col-span-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-amberwarm-400 mb-4">Tautan Cepat kursussaponline.com</h4>
+          <ul class="grid grid-cols-2 gap-2.5 text-sm">
+            <li><a href="https://kursussaponline.com/" target="_blank" class="hover:text-white transition-colors">Course List</a></li>
+            <li><a href="https://kursussaponline.com/category/sap-pp/" target="_blank" class="hover:text-white transition-colors">SAP PP</a></li>
+            <li><a href="https://kursussaponline.com/category/sap-qm/" target="_blank" class="hover:text-white transition-colors">SAP QM</a></li>
+            <li><a href="https://kursussaponline.com/category/sap-mm/" target="_blank" class="hover:text-white transition-colors">SAP MM</a></li>
+            <li><a href="https://kursussaponline.com/category/sap-pm/" target="_blank" class="hover:text-white transition-colors">SAP PM</a></li>
+            <li><a href="https://kursussaponline.com/category/sap-ides/" target="_blank" class="hover:text-white transition-colors">SAP IDES</a></li>
+            <li><a href="https://kursussaponline.com/elementor-8489/" target="_blank" class="hover:text-white transition-colors">eBook PP</a></li>
+            <li><a href="https://kursussaponline.com/ebook-pm/" target="_blank" class="hover:text-white transition-colors">eBook PM</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-amberwarm-400 mb-4">Kontak Resmi</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="https://kursussaponline.com/" target="_blank" class="hover:text-white">🌐 kursussaponline.com</a></li>
+            <li><a href="https://wa.me/6287789241535" target="_blank" class="hover:text-white">📱 0877 8924 1535</a></li>
+            <li><a href="mailto:ahmadyusufarif@gmail.com" class="hover:text-white break-all">📧 ahmadyusufarif@gmail.com</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>© 2025–2026 JNC Consultant – SAP Indonesia. All rights reserved.</p>
+        <p>Website Resmi: <a href="https://kursussaponline.com/" target="_blank" class="text-amberwarm-400 hover:underline">https://kursussaponline.com/</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING WHATSAPP BUTTON (DESKTOP ONLY) ==================== -->
+  <a href="https://wa.me/6287789241535?text=Halo%20JNC%20Consultant%2C%20saya%20ingin%20konsultasi%20kursus%20SAP%20online."
+     target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp JNC Consultant"
+     class="hidden md:flex fixed bottom-6 right-6 z-50 items-center gap-2.5 cta-amber text-white font-bold px-5 py-3.5 rounded-full">
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.016c0 1.766.461 3.489 1.337 5.012L2 22l5.105-1.338a9.956 9.956 0 004.926 1.298h.004c5.522 0 10.015-4.492 10.015-10.016C22.05 6.492 17.554 2 12.031 2z"/></svg>
+    <span class="text-sm">Konsultasi WA</span>
+  </a>
+
+  <!-- ==================== STICKY MOBILE CTA BAR (MOBILE ONLY) ==================== -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-midnight-950/95 backdrop-blur-md border-t border-white/15 px-4 py-3 flex items-center gap-3 shadow-2xl">
+    <a href="https://kursussaponline.com/" target="_blank" rel="noopener noreferrer"
+       class="flex-1 text-center bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs py-3 rounded-xl">
+      Cek Website
+    </a>
+    <a href="https://wa.me/6287789241535?text=Halo%20JNC%20Consultant%2C%20saya%20ingin%20konsultasi%20kursus%20SAP%20online."
+       target="_blank" rel="noopener noreferrer"
+       class="flex-1 text-center cta-amber text-white font-bold text-xs py-3 rounded-xl">
+      Chat WA
+    </a>
+  </div>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <script>
+    // ---------- 1. Mobile Menu Drawer ----------
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const hamburgerIcon = document.getElementById('hamburgerIcon');
+    const closeIcon = document.getElementById('closeIcon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      hamburgerIcon.classList.toggle('hidden', !isHidden);
+      closeIcon.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        hamburgerIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      });
+    });
+
+    // ---------- 2. Video Tabs, Local File Picker & 21s Animated Promo Player ----------
+    function switchVideoTab(mode) {
+      const videoPanel = document.getElementById('videoTabPanel');
+      const animPanel = document.getElementById('animTabPanel');
+      const btnVideo = document.getElementById('tabBtnVideo');
+      const btnAnim = document.getElementById('tabBtnAnim');
+
+      if (mode === 'video') {
+        videoPanel.classList.remove('hidden');
+        animPanel.classList.add('hidden');
+        btnVideo.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-midnight-950 text-white shadow-sm transition-all';
+        btnAnim.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-midnight-950 transition-all';
+        stopAnimPlay();
+      } else {
+        videoPanel.classList.add('hidden');
+        animPanel.classList.remove('hidden');
+        btnAnim.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-midnight-950 text-white shadow-sm transition-all';
+        btnVideo.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-midnight-950 transition-all';
+        document.getElementById('courseVideo').pause();
+        renderAnimScene(currentAnimScene);
+      }
+    }
+
+    function loadLocalVideo(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const videoEl = document.getElementById('courseVideo');
+      const statusEl = document.getElementById('localVideoStatus');
+      videoEl.src = URL.createObjectURL(file);
+      videoEl.load();
+      videoEl.play().catch(() => {});
+      switchVideoTab('video');
+      statusEl.textContent = `File video lokal "${file.name}" berhasil dimuat dan siap diputar.`;
+      statusEl.classList.remove('hidden');
+    }
+
+    const animScenes = [
+      {
+        caption: '"Kuasai sistem ERP SAP secara otodidak dari nol bersama JNC Consultant – SAP Indonesia."',
+        html: `
+          <div class="anim-scene-enter space-y-3 max-w-2xl">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-amberwarm-500/20 border border-amberwarm-400/40 text-amberwarm-400 text-xs font-bold uppercase tracking-widest">JNC Consultant • SAP Indonesia</span>
+            <h3 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight leading-snug">Belajar Sistem ERP SAP Secara Otodidak dari Nol</h3>
+            <p class="text-xs sm:text-base text-slate-300">Dipandu langsung dari praktisi dengan studi kasus nyata di dunia industri.</p>
+          </div>
+        `
+      },
+      {
+        caption: '"Pelajari 4 modul utama industri: SAP PP, SAP QM, SAP MM, dan SAP PM secara terstruktur."',
+        html: `
+          <div class="anim-scene-enter space-y-4 max-w-xl">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-sapblue-500/20 border border-sapblue-400/40 text-sapblue-400 text-xs font-bold uppercase tracking-widest">4 Modul Utama Industri</span>
+            <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm font-bold">
+              <div class="bg-sapblue-600/25 border border-sapblue-400/50 rounded-xl px-4 py-3 text-sky-200">PP • Production Planning</div>
+              <div class="bg-teal-600/25 border border-teal-400/50 rounded-xl px-4 py-3 text-teal-200">QM • Quality Management</div>
+              <div class="bg-amber-600/25 border border-amber-400/50 rounded-xl px-4 py-3 text-amber-200">MM • Material Management</div>
+              <div class="bg-indigo-600/25 border border-indigo-400/50 rounded-xl px-4 py-3 text-indigo-200">PM • Plant Maintenance</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        caption: '"Silabus runtut 4 tahap: Proses Bisnis, Master Data, Transaksi, hingga Konfigurasi + SAP IDES Server."',
+        html: `
+          <div class="anim-scene-enter space-y-4 max-w-2xl">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-amberwarm-500/20 border border-amberwarm-400/40 text-amberwarm-400 text-xs font-bold uppercase tracking-widest">Metode 4 Tahap</span>
+            <h3 class="font-display text-xl sm:text-3xl font-extrabold">Alur Belajar Runtut & Aplikatif</h3>
+            <div class="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-bold">
+              <span class="bg-amberwarm-500 text-midnight-950 px-3.5 py-2 rounded-lg">1. Proses Bisnis</span>
+              <span class="text-sapblue-400">➔</span>
+              <span class="bg-white/15 border border-white/25 px-3.5 py-2 rounded-lg">2. Master Data</span>
+              <span class="text-sapblue-400">➔</span>
+              <span class="bg-white/15 border border-white/25 px-3.5 py-2 rounded-lg">3. Transaksi</span>
+              <span class="text-sapblue-400">➔</span>
+              <span class="bg-sapblue-500 text-white px-3.5 py-2 rounded-lg">4. Konfigurasi</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        caption: '"Daftar sekarang di kursussaponline.com atau konsultasi langsung via WA 0877 8924 1535!"',
+        html: `
+          <div class="anim-scene-enter space-y-4 max-w-xl">
+            <h3 class="font-display text-xl sm:text-3xl font-extrabold">Mulai Upgrade Skill SAP Anda</h3>
+            <div class="inline-block cta-amber text-white font-extrabold text-sm sm:text-base px-6 py-2.5 rounded-xl">
+              https://kursussaponline.com/
+            </div>
+            <p class="text-xs sm:text-sm text-slate-200 font-semibold">WA: 0877 8924 1535 &nbsp;•&nbsp; Email: ahmadyusufarif@gmail.com</p>
+          </div>
+        `
+      }
+    ];
+
+    let currentAnimScene = 0;
+    let animInterval = null;
+    let isAnimPlaying = false;
+
+    function renderAnimScene(index) {
+      currentAnimScene = index;
+      document.getElementById('animStage').innerHTML = animScenes[index].html;
+      document.getElementById('animCaption').textContent = animScenes[index].caption;
+      document.getElementById('animSceneLabel').textContent = `Adegan ${index + 1} / 4`;
+      for (let i = 0; i < 4; i++) {
+        document.getElementById(`prog${i}`).style.width = i <= index ? '100%' : '0%';
+      }
+    }
+
+    function toggleAnimPlay() {
+      const btn = document.getElementById('animPlayBtn');
+      if (isAnimPlaying) {
+        stopAnimPlay();
+      } else {
+        isAnimPlaying = true;
+        btn.textContent = '⏸ Jeda';
+        renderAnimScene(currentAnimScene);
+        animInterval = setInterval(() => {
+          currentAnimScene = (currentAnimScene + 1) % animScenes.length;
+          renderAnimScene(currentAnimScene);
+        }, 5250);
+      }
+    }
+
+    function stopAnimPlay() {
+      isAnimPlaying = false;
+      clearInterval(animInterval);
+      const btn = document.getElementById('animPlayBtn');
+      if (btn) btn.textContent = '▶ Putar';
+    }
+
+    function restartAnim() {
+      stopAnimPlay();
+      currentAnimScene = 0;
+      renderAnimScene(0);
+      toggleAnimPlay();
+    }
+
+    function jumpAnimScene(idx) {
+      stopAnimPlay();
+      renderAnimScene(idx);
+    }
+
+    // ---------- 3. Interactive 4-Stage Learning Flow ----------
+    const stageData = [
+      {
+        badge: 'Fokus Tahap 01: Proses Bisnis',
+        title: 'Memahami Alur Operasional Perusahaan Secara Menyeluruh',
+        desc: 'Sebelum menyentuh layar SAP, Anda akan memahami bagaimana departemen produksi (PP), manajemen mutu (QM), pengadaan & gudang (MM), serta perawatan mesin (PM) saling terintegrasi di dunia industri.',
+        tags: ['Discrete Manufacturing (PP)', 'Procure-to-Pay (MM)', 'Inspection Lot Flow (QM)', 'Preventive Maintenance (PM)'],
+        outcome: 'Mampu memetakan alur kerja bisnis perusahaan ke dalam skenario modul SAP secara logis sebelum masuk ke tahap teknis.'
+      },
+      {
+        badge: 'Fokus Tahap 02: Master Data',
+        title: 'Membangun Fondasi Data Induk yang Akurat',
+        desc: 'Mempelajari pembuatan dan pemeliharaan seluruh data induk (Master Data) yang menjadi syarat mutlak agar transaksi harian berjalan lancar tanpa error.',
+        tags: ['Material Master (MM01)', 'BOM (CS01)', 'Work Center & Routing', 'Inspection Plan (QP01)', 'Equipment (IE01)'],
+        outcome: 'Terampil mengelola data induk di berbagai modul SAP dengan standar tim Master Data Management (MDM).'
+      },
+      {
+        badge: 'Fokus Tahap 03: Transaksi',
+        title: 'Simulasi Praktik T-Code Operasional Harian',
+        desc: 'Mempraktikkan langsung transaksi nyata yang rutin dijalankan oleh end-user dan key-user di perusahaan manufaktur, logistik, QC/QA, dan engineering.',
+        tags: ['CO01 (Production Order)', 'ME21N & MIGO (MM)', 'QA32 & QA07 (QM)', 'IW21 & IW31 (PM)'],
+        outcome: 'Siap mengoperasikan T-Code harian secara mandiri dengan percaya diri di lingkungan kerja ERP SAP.'
+      },
+      {
+        badge: 'Fokus Tahap 04: Konfigurasi',
+        title: 'Pengaturan Dasar Sistem SAP (SPRO)',
+        desc: 'Mengenal struktur organisasi dan parameter konfigurasi dasar pada masing-masing modul agar sistem SAP selaras dengan kebijakan bisnis perusahaan.',
+        tags: ['Menu SPRO', 'Enterprise Structure', 'Order Type Setup', 'Inspection Type Config'],
+        outcome: 'Memiliki fondasi kuat untuk melangkah dari level End-User menuju Key-User maupun Junior SAP Consultant.'
+      }
+    ];
+
+    function selectStage(index) {
+      document.querySelectorAll('.stage-card').forEach((card, i) => {
+        const tag = card.querySelector('.stage-tag');
+        const num = card.querySelector('.stage-num');
+        if (i === index) {
+          card.className = 'stage-card text-left p-6 rounded-2xl border-2 border-amberwarm-400 bg-white/15 backdrop-blur-md shadow-lg shadow-amber-500/15 focus:outline-none';
+          tag.className = 'stage-tag text-xs font-extrabold uppercase tracking-wider text-amberwarm-400';
+          num.className = 'stage-num w-8 h-8 rounded-lg bg-amberwarm-500 text-midnight-950 flex items-center justify-center font-display font-extrabold text-sm';
+        } else {
+          card.className = 'stage-card text-left p-6 rounded-2xl border-2 border-white/15 bg-white/5 hover:bg-white/10 backdrop-blur-md focus:outline-none';
+          tag.className = 'stage-tag text-xs font-extrabold uppercase tracking-wider text-slate-400';
+          num.className = 'stage-num w-8 h-8 rounded-lg bg-white/10 text-white flex items-center justify-center font-display font-extrabold text-sm';
+        }
+      });
+
+      const d = stageData[index];
+      document.getElementById('stageDetailBadge').textContent = d.badge;
+      document.getElementById('stageDetailTitle').textContent = d.title;
+      document.getElementById('stageDetailDesc').textContent = d.desc;
+      document.getElementById('stageDetailOutcome').textContent = d.outcome;
+      document.getElementById('stageDetailTags').innerHTML = d.tags
+        .map(t => `<span class="text-xs font-semibold bg-midnight-950/75 border border-white/15 text-amberwarm-400 px-3 py-1.5 rounded-lg">${t}</span>`)
+        .join('');
+    }
+
+    // ---------- 4. Course Catalog (9 Programs, Jewel-Tone Accents, Toggle Price Default OFF) ----------
+    const courses = [
+      {
+        title: 'SAP PP (Production Planning) – Level Basic',
+        category: 'Kelas Reguler',
+        moduleCode: 'SAP PP',
+        accentBar: 'bg-sapblue-600',
+        badgeStyle: 'bg-sky-50 text-sapblue-600 border-sky-200',
+        price: 'Rp 1.000.000',
+        desc: 'Pelajari perencanaan & pengendalian produksi manufaktur dari Proses Bisnis, Master Data (BOM, Work Center, Routing), Transaksi, hingga Konfigurasi.',
+        link: 'https://kursussaponline.com/courses/sap-pp-production-planning-level-basic/'
+      },
+      {
+        title: 'SAP QM (Quality Management)',
+        category: 'Kelas Reguler',
+        moduleCode: 'SAP QM',
+        accentBar: 'bg-teal-600',
+        badgeStyle: 'bg-teal-50 text-teal-700 border-teal-200',
+        price: 'Rp 500.000',
+        desc: 'Kuasai sistem inspeksi & manajemen mutu barang masuk, proses produksi, hingga barang jadi lengkap dengan Inspection Lot & Usage Decision.',
+        link: 'https://kursussaponline.com/courses/sap-qm-quality-managemen/'
+      },
+      {
+        title: 'SAP MM (Material Management)',
+        category: 'Kelas Reguler',
+        moduleCode: 'SAP MM',
+        accentBar: 'bg-amberwarm-600',
+        badgeStyle: 'bg-amber-50 text-amber-700 border-amber-200',
+        price: 'Rp 300.000',
+        desc: 'Pahami pengelolaan pengadaan (procurement), manajemen gudang (inventory), PR, PO, Goods Receipt, hingga verifikasi invoice secara mandiri.',
+        link: 'https://kursussaponline.com/courses/sap-mm-material-management/'
+      },
+      {
+        title: 'SAP PM (Plant Maintenance)',
+        category: 'Kelas Reguler',
+        moduleCode: 'SAP PM',
+        accentBar: 'bg-indigo-600',
+        badgeStyle: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        price: 'Rp 750.000',
+        desc: 'Kuasai sistem perawatan mesin & aset pabrik (Preventive & Corrective Maintenance), Functional Location, Equipment, hingga Maintenance Order.',
+        link: 'https://kursussaponline.com/category/sap-pm/'
+      },
+      {
+        title: 'Kelas Private SAP QM',
+        category: 'Kelas Private',
+        moduleCode: 'SAP QM',
+        accentBar: 'bg-teal-600',
+        badgeStyle: 'bg-teal-50 text-teal-700 border-teal-200',
+        price: 'Hubungi WA',
+        desc: 'Program pendampingan privat modul Quality Management yang lebih intensif dan personal langsung bersama instruktur praktisi SAP.',
+        link: 'https://kursussaponline.com/category/sap-qm/'
+      },
+      {
+        title: 'Kelas Private SAP PM',
+        category: 'Kelas Private',
+        moduleCode: 'SAP PM',
+        accentBar: 'bg-indigo-600',
+        badgeStyle: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        price: 'Hubungi WA',
+        desc: 'Program pendampingan privat modul Plant Maintenance secara terarah sesuai kebutuhan studi kasus perawatan mesin di perusahaan Anda.',
+        link: 'https://kursussaponline.com/category/sap-pm/'
+      },
+      {
+        title: 'SAP IDES Server Desktop',
+        category: 'SAP IDES & eBook',
+        moduleCode: 'IDES SERVER',
+        accentBar: 'bg-midnight-950',
+        badgeStyle: 'bg-slate-100 text-midnight-950 border-slate-300',
+        price: 'Hubungi WA',
+        desc: 'Akses server latihan SAP IDES Desktop untuk mempraktikkan langsung seluruh transaksi dan konfigurasi SAP dari laptop/komputer Anda.',
+        link: 'https://kursussaponline.com/category/sap-ides/'
+      },
+      {
+        title: 'eBook SAP PP',
+        category: 'SAP IDES & eBook',
+        moduleCode: 'EBOOK PP',
+        accentBar: 'bg-sapblue-600',
+        badgeStyle: 'bg-sky-50 text-sapblue-600 border-sky-200',
+        price: 'Hubungi WA',
+        desc: 'Panduan tertulis praktis modul SAP Production Planning sebagai referensi belajar mandiri yang ringkas dan sistematis.',
+        link: 'https://kursussaponline.com/elementor-8489/'
+      },
+      {
+        title: 'eBook SAP PM',
+        category: 'SAP IDES & eBook',
+        moduleCode: 'EBOOK PM',
+        accentBar: 'bg-indigo-600',
+        badgeStyle: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        price: 'Hubungi WA',
+        desc: 'Panduan tertulis praktis modul SAP Plant Maintenance untuk engineer, teknisi, dan konsultan SAP pemula.',
+        link: 'https://kursussaponline.com/ebook-pm/'
+      }
+    ];
+
+    let activeCategory = 'Semua';
+    let showPrices = false; // DEFAULT OFF
+
+    function renderCourses() {
+      const grid = document.getElementById('coursesGrid');
+      const filtered = activeCategory === 'Semua'
+        ? courses
+        : courses.filter(c => c.category === activeCategory);
+
+      grid.innerHTML = filtered.map(course => {
+        const waText = encodeURIComponent(`Halo JNC Consultant, saya ingin bertanya/mendaftar mengenai: ${course.title}`);
+        const waUrl = `https://wa.me/6287789241535?text=${waText}`;
+
+        return `
+          <article class="course-card bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl hover:border-slate-300">
+            <div>
+              <!-- Top Jewel-Tone Accent Bar -->
+              <div class="h-1.5 w-full ${course.accentBar}"></div>
+              <div class="p-6">
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <div class="flex items-center gap-2">
+                    <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg border ${course.badgeStyle}">
+                      ${course.moduleCode}
+                    </span>
+                    <span class="text-[11px] font-semibold text-slate-500">${course.category}</span>
+                  </div>
+                  ${showPrices ? `<span class="text-sm font-extrabold text-amberwarm-600">${course.price}</span>` : ''}
+                </div>
+
+                <h3 class="font-display text-lg font-extrabold text-midnight-950 leading-snug mb-2.5">
+                  ${course.title}
+                </h3>
+
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  ${course.desc}
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row gap-2.5">
+              <a href="${course.link}" target="_blank" rel="noopener noreferrer"
+                 class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-midnight-950 hover:bg-sapblue-900 text-white text-xs font-bold transition-colors">
+                Detail di Website
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
+              <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+                 class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-amberwarm-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold transition-colors">
+                Tanya via WA
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function filterCourses(category) {
+      activeCategory = category;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.className = 'filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-midnight-950 text-white shadow-md transition-all';
+        } else {
+          btn.className = 'filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-sapblue-500 transition-all';
+        }
+      });
+      renderCourses();
+    }
+
+    function togglePrices() {
+      showPrices = !showPrices;
+      const btn = document.getElementById('priceToggleBtn');
+      const knob = document.getElementById('priceToggleKnob');
+      btn.setAttribute('aria-checked', String(showPrices));
+
+      if (showPrices) {
+        btn.classList.remove('bg-slate-300');
+        btn.classList.add('bg-amberwarm-500');
+        knob.classList.remove('translate-x-1');
+        knob.classList.add('translate-x-6');
+      } else {
+        btn.classList.remove('bg-amberwarm-500');
+        btn.classList.add('bg-slate-300');
+        knob.classList.remove('translate-x-6');
+        knob.classList.add('translate-x-1');
+      }
+      renderCourses();
+    }
+
+    // ---------- 5. FAQ Accordion ----------
+    function toggleFaq(index) {
+      const contents = document.querySelectorAll('.faq-content');
+      const icons = document.querySelectorAll('.faq-icon');
+      contents.forEach((el, i) => {
+        if (i === index) {
+          const isHidden = el.classList.toggle('hidden');
+          icons[i].classList.toggle('rotate-180', !isHidden);
+        } else {
+          el.classList.add('hidden');
+          icons[i].classList.remove('rotate-180');
+        }
+      });
+    }
+
+    // ---------- 6. WhatsApp Consultation Form ----------
+    document.getElementById('waConsultForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('consultName').value.trim();
+      const moduleName = document.getElementById('consultModule').value;
+      const classType = document.getElementById('consultClass').value;
+      const message = document.getElementById('consultMessage').value.trim();
+      const feedback = document.getElementById('formFeedback');
+
+      if (!name) {
+        feedback.textContent = 'Mohon isi Nama Lengkap Anda terlebih dahulu.';
+        feedback.classList.remove('hidden');
+        return;
+      }
+
+      feedback.classList.add('hidden');
+
+      const formattedMsg = [
+        'Halo JNC Consultant (kursussaponline.com),',
+        `Nama: ${name}`,
+        `Pilihan Modul: ${moduleName}`,
+        `Jenis Kelas: ${classType}`,
+        message ? `Pesan: ${message}` : 'Saya ingin berkonsultasi mengenai pendaftaran kursus SAP online.'
+      ].join('\n');
+
+      const waLink = `https://wa.me/6287789241535?text=${encodeURIComponent(formattedMsg)}`;
+      window.open(waLink, '_blank', 'noopener,noreferrer');
+    });
+
+    // Initial Renders
+    renderCourses();
+    renderAnimScene(0);
+  </script>
+
+</body>
+</html>
